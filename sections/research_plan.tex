@@ -9,7 +9,24 @@
 \section{Research Plan}
 
 \subsection{Research Questions and Approach}
-\textit{[F8: research questions or hypotheses, and your approach.]}
+
+The overarching goal of this work is to successfully manage the limited power resources available in a cubesat and provide a method to determine attitude after a burn. This can be broken into three research questions. First, is there a way to manage satellite pointing to maximize power into the system? Second, how can loads be scheduled during a charging event to maintain satellite functionality between systems while allocating a significant portion of energy to the propulsion system? Finally, after a burn, how can the satellite determine tumbling rate quickly and without requiring much power? These three questions will require simulations of an orbiting satellite with three separate methods applied to answer each question independently.
+
+Pointing simulations have already been demonstrated to optimize for both time \cite{zhangFinitetimeAttitudeSetpoint2020} and power \cite{kristiansenEnergyOptimalAttitude2024}, illustrating a potential method of pointing prior to a burn event. Since the propulsion system itself is a significant strain on the bus, the optimal-power solution will be key here to minimizing charge time. The method proposed will utilize IPOPT as the nonlinear solver, solving a cost function defined by the power-optimal solution \cite{kristiansenEnergyOptimalAttitude2024}. It is predicted that the optimal controller will improve on the PD controller in terms of total power generated over a several-orbit interval. The baseline test is against the PD controller and what margin of power generation is achieved over that baseline.
+
+The pointing simulation will essentially be a reproduction of the power-optimized work with a few key differences.
+First, the largest issue with the existing solution was that the computation time was on the same order as the orbital period. It would require the pointing schedule to be uplinked to the satellite at nearly the same time it was computed, which is not robust or realistic. The solution to this involves handling orbit scheduling over several orbits instead of a single one, with the final orbit slewing the satellite into its final thrust position. Computation time will likely increase significantly from existing work, but could feasibly be planned well in advance of the actual maneuver. 
+Second, the formulation in its current scheme includes some pointing for communications tasks, which current versions of AMSAT satellites do not technically require. It is assumed that these downlink sections will be critical on future satellites, so any pointing plan should take some regular downlink pointing into account.
+Third, intermediate steps of a burn will be required by this satellite due to the low $\Delta v$ capabilities of the thruster. It is likely that a burn may come in stages where the orbit goes from circular to elliptical then back to a circular orbit again. Multiple simulations should be completed in several of these stages to plan out different phases of burns. This encompasses different "trials" of this phase.
+
+Power scheduling methods are discussed in the literature review, but the adaptive method posed in \cite{akarneSelfAdaptiveEnergyAwarePower2026} is most suited to this mission. The adaptive nature of the sparrow search will allow the satellite to plan for future loading caused by propulsion charging. It is predicted that power scheduling will improve on available power margin, thereby decreasing charge time while maintaining operation of other systems. This is tested against a naive baseline where power is allocated on demand instead of attempting to predict future generation and loading. The majority of the work is just reproducing the existing algorithm and applying it to the same propulsion satellite as was defined earlier.
+
+Some differences from the formulation in \cite{akarneSelfAdaptiveEnergyAwarePower2026} will be useful to model this mission compared to others. 
+One difference from the original work is the unique case of RF transmissions for amateur radio. Unlike downlinks in literature, transmissions come from all over the world and can happen anywhere in the orbit. The model of received transmissions is not necessarily deterministic or predictable. Some model of received transmission should be utilized to simulate incoming transmissions and predict what is available in the future. One issue with a model like this is that there isn't necessarily good data on number of received transmissions and power allocated to the amateur repeater payload. Part of this work will be developing useful metrics to collect on future satellites. As part of the repeated runs, different rates and number of received transmissions should be simulated over to find bounds on power use over an orbit. 
+
+Post-burn attitude estimation should be evaluated in terms of robustness to noise and absolute error in the attitude/tumbling estimation. The goal here would be to simulate degrees of off-axis thrust and convergence time for attitude. In some previous work, I created an orbit determination algorithm based on magnetic field measurements. It is predicted that a PF to UKF algorithm will provide the best balance between convergence time, accuracy, and computational load. This is tested by simulating a tumbling satellite and determining the speed of convergence of different methods while validating their accuracy. Multiple simulations will handle increasing rates of tumbling in space.
+
+The core of this work is performing simulations of a satellite power system, orbit/attitude estimation, and slewing optimization to maximize solar pointing. These three tasks will be taken on separately in order to isolate issues between them. It is critical that each model is simulated with real hardware kept in mind. Each simulation will be placed in the context of a propulsive maneuver, meaning that total power can be aggregated across the different simulation paths to estimate how much total power would be available for a burn. 
 
 \subsection{Evaluation}
 \tagpdfsetup{table/header-rows={1}}
@@ -18,21 +35,70 @@
   Claim & Experiment & Metric & Baseline & Dataset or benchmark \\
   \midrule
   \endhead
-  \textit{[claim]} & \textit{[experiment]} & \textit{[metric]} & \textit{[baseline, cited]} & \textit{[dataset]} \\
-   & &&& \\
+  A PF-UKF filter can determine attitude and rate of rotation faster and less expensively than either alone & 
+  Simulate tumbling rates via quaternion model and implement PF and UKF separately. Evaluate what tolerance the PF should get to before moving to UKF once results are in. &
+  Absolute error, convergence time, coarse number of computations required per method. Is the combined estimator better than either of them separately by one of these metrics? &
+  Single PF and UKF implementation (no switching below error bounds). Results from \cite{xue-yuanjiangSpacecraftAttitudeEstimation2005}. Simulate over various tumbling rates (effectively different off-axis thrust components). &
+  Simulated orbit data using SGP4 \\
+  Power scheduling will decrease thermal battery charge time by increasing stored energy margin & 
+  Simulate orbits with MPC control as described in \cite{akarneSelfAdaptiveEnergyAwarePower2026}.&
+  Residual power over single orbit; total charge time and max power allocated to propulsion system. Does this do better than the naive scheme? &
+  Naive power generation scheme: only charge when battery excess power is available. Compare with results in \cite{akarneSelfAdaptiveEnergyAwarePower2026}. Multiple simulations over varying rates of transmission and orbits. & 
+  Simulated orbit data using SGP4 \\
+  Power can be maximized before a burn while maintaining pointing constraints using nonlinear optimization & 
+  Solve and simulate orbit using optimal slewing path vs PD control and determine optimal power margin over PD. Are the gains over the PD controller significant enough to warrant the time to calculate and send this data? &
+  Power generation, power from control action over charge period &
+  PD attitude controller as demonstrated in \cite{kristiansenEnergyOptimalAttitude2024}. Simulate over multiple orbital transfer stages. &
+  Simulated orbit data using SGP4 \\
   \bottomrule
 \end{longtable}
 
 \subsection{Risks}
 \begin{itemize}
-  \item \textit{[Risk]}: \textit{[mitigation]}
+    \item \textit{Risk}: Code takes longer to write than I thought. \textit{Mitigation:} focus in on one subject instead of the three that I started with. Any one of the research questions has many deeper aspects, and will certainly require more digging than originally thought.
+    \item \textit{Risk}: PF or UKF won't converge nicely, need to go back to the drawing board on model. \textit{Mitigation:} Stick to a single algorithm (don't do UKF and PF) and simplify model to determine if it'll work.
+    \item \textit{Risk}: IPOPT doesn't converge for some reason (it's difficult to get to work). \textit{Mitigation:} Go to simpler solver solution like GEKKO where the cost function is deliberately abstracted from you to make it easier. I don't see this happening since most of the formulation is already present in \cite{kristiansenEnergyOptimalAttitude2024}.
+    \item \textit{Risk}: Nonlinear pointing optimization is too complex and can't get it to work \textit{Mitigation:} solve for the much simpler time-optimized controller from \cite{zhangFinitetimeAttitudeSetpoint2020}.
+    \item \textit{Risk}: Power scheduling model has issues and is difficult to make work. \textit{Mitigation:} Simplify satellite model such that it's less likely for component models to have issues.
 \end{itemize}
 
 \subsection{Milestones}
-\textit{[F8: dated milestones up to your RPE or thesis defense.]}
+\begin{enumerate}
+    \item Topic 0: Simulation setup
+    \begin{itemize}
+        \item Finish setting up the github pages with some basic filestructure - 12/12/26
+        \item Use SGP4 simulator from online to plot orbit - 12/12/26
+        \item IPOPT testing: perform a basic simulation using Rosenbrock or other functionality to gain understanding of library - 12/26/26
+    \end{itemize}
+    \item Topic 1: Pointing simulation
+    \begin{itemize}
+        \item Setup IPOPT to reproduce work from \cite{kristiansenEnergyOptimalAttitude2024} - 1/16/27
+        \item Finish code for multi-orbit simulations - 1/23/27
+        \item Finish simulating multi-orbit pointing runs - 1/30/27
+        \item Create notes on results and conclusions from the simulations - 2/3/27
+    \end{itemize}
+    \item Topic 2: Power scheduling simulation
+    \begin{itemize}
+        \item Reproduce model from \cite{akarneSelfAdaptiveEnergyAwarePower2026} - 2/28/27
+        \item Create code to simulate multiple orbits of the model - 3/13/27
+        \item Create notes on results and conclusions from the simulations (Heilmeier Midterm) - 3/17/27
+    \end{itemize}
+    \item Topic 3: Attitude estimation
+    \begin{itemize}
+        \item Reproduce work from \cite{xue-yuanjiangSpacecraftAttitudeEstimation2005} for both UKF and PF separately with combination approach analyzed - 4/4/27
+        \item Create notes on results and conclusions from the simulations - 4/7/27
+    \end{itemize}
+    \item Topic 4: Writing and documentation
+    \begin{itemize}
+        \item Compile thesis documents and prepare results and structure of thesis (Heilmeier final) - 4/10/27
+        \item Complete rough draft thesis - 4/25/27
+        \item Prepare thesis presentation (ready to present) - 5/9/27
+        \item Update thesis with comments (final draft ready) - 5/16/27
+        \item Presentation and Thesis turned in - 5/30/27
+    \end{itemize}
+\end{enumerate}
 
 \subsection{Code and Data}
-\textit{[F8: repository link and structure, environment, data storage, anything confidential.]}
 \tagpdfsetup{table/header-rows={1}}
 \begin{longtable}{@{}p{0.22\linewidth}p{0.2\linewidth}p{0.14\linewidth}p{0.18\linewidth}p{0.18\linewidth}@{}}
   \toprule
@@ -46,10 +112,11 @@
 \end{longtable}
 
 Currently, these don't have a directory structure, as the code hasn't necessarily been started on. These will eventually have a directory structure located in the README, but I usually tend to have a single folder with all supporting code (includes, etc.), a build folder for compilation, and a \texttt{main.c} file at the top level for compilation. Any dependencies will be consistently managed generally with a single version.
- 
+
 For dependencies, I am planning on using IPOPT with MUMPS and BLAS. Versions of these will likely not change at all from the version that I'm currently using. I plan on using GNU Scientific Library (GSL) to handle some of the linear algebra stuff that I'll be doing with the code. Finally, \href{https://www.space-track.org/}{SpaceTrack.org} gives out an SGP4 orbit propagator for use with a C interface, which is what I plan on using for the orbital data simulator (version shouldn't change).
 
-\subsection{Ethics and Data Protection}
-\textit{[F8: 2 to 3 sentences: IRB status if you work with human subjects; privacy and export-control constraints; who may see your data.]}
+AI tools will not be writing most of my code, but I may handle some of the plotting functionality with them (what I usually do). I have a set of running notes I'm keeping on each problem that I work on. I plan to update these with the prompts that I used to generate code, and I can create a rule in each directory to write down what was done, when AI made commits to the projects, and what prompts were sent for reproducibility. This can be similar to the AI use log in this document.
 
-I am not going to be working with human subjects or anything involving privacy. None of the work I'm doing is export controllable, although I need to ensure to not include the SGP4 orbital propagator in any git repositories as that is not available 
+\subsection{Ethics and Data Protection}
+
+I am not going to be working with human subjects or anything involving privacy. None of the work I'm doing is export controllable, although I need to ensure to not include the SGP4 orbital propagator in any git repositories as that is under license. All data will be created via simulation and could be easily replicated by someone else.
