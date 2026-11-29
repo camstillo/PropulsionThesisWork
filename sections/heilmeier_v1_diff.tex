@@ -1,0 +1,38 @@
+% F3: Heilmeier answers, version 1. F9: version 2.
+%   - Write bullet answers first in appendices/my_material.tex; they must be
+%     your own. Then answer each question here in full sentences.
+%   - Be specific and quantitative. No jargon in question 1. Cite 2 to 3
+%     papers in question 2. Each answer is about the research, not about you.
+%   - The cost question is optional.
+% F9: before revising, save this file unchanged as sections/heilmeier_v1.tex.
+% latexmkrc then writes the diff, and \trackededits{heilmeier_v1} shows it.
+
+\section{The Heilmeier Questions}
+
+\begingroup
+\renewcommand{\labelenumi}{\textbf{Q\arabic{enumi}.}}
+\begin{enumerate}
+  \item \textbf{What are you trying to do? Articulate your objectives using absolutely no jargon.}\par
+    I am attempting to \DIFdelbegin \DIFdel{build a control system, test stand, and flight-ready hardware suited to a higher thrust class }\DIFdelend \DIFaddbegin \DIFadd{manage power, safety, and maneuvering using limited resources for a }\DIFaddend small-satellite thruster with lower power\DIFdelbegin \DIFdel{and higher efficiencythan other thruster types }\DIFdelend \DIFaddbegin \DIFadd{, higher efficiency, and more thrust than other system types types}\DIFaddend .
+  \item \textbf{How is it done today, and what are the limits of current practice?}\par
+    Propulsion research generally doesn't take into account the technical details behind implementation\cite{tummalaOverviewCubeSatellitePropulsion2017}; even with the best resistojets, many cubesats would be at the limit of their power generation capabilities \cite{clarkHugePowerDemandItsyBitsy2010}.
+  \item \textbf{What is new in your approach, and why do you think it will be successful?}\par
+     \DIFdelbegin \DIFdel{A thermal battery can be around 30\% more energy dense (by calculations from the author) than Li-ion batteries, which makes this system better suited for a cubesat. Companies like SteamJet have proved out the path with similar devices, and initial phases of hardware have been developed. }\DIFdelend \DIFaddbegin \DIFadd{Thrusters are often a significant strain on a small satellite. Although this system requires less instantaneous power than other options, a method of managing energy resources could reduce the number of inactive features during charging. Prior works have successfully demonstrated that power scheduling and pointing optimization could substantially increase on-demand power \mbox{%DIFAUXCMD
+\cite{kristiansenEnergyOptimalAttitude2024}}\hskip0pt%DIFAUXCMD
+\mbox{%DIFAUXCMD
+\cite{akarneSelfAdaptiveEnergyAwarePower2026}}\hskip0pt%DIFAUXCMD
+. Safety considerations can also be accounted for by several well-studied methods for estimating spin rate post firing \mbox{%DIFAUXCMD
+\cite{xue-yuanjiangSpacecraftAttitudeEstimation2005}}\hskip0pt%DIFAUXCMD
+.
+  }\DIFaddend \item \textbf{Who cares? If you are successful, what difference will it make?}\par
+    Cubesats will gain a propulsion system which is extremely well-suited for their size, power budget, safety requirements, and cost\DIFdelbegin \DIFdel{, enabling }\DIFdelend \DIFaddbegin \DIFadd{; this enables }\DIFaddend longer effective mission time, station keeping, collision avoidance, and orbit raising capabilities to satellites otherwise without those features.
+  \item \textbf{What are the risks?}\par
+    \DIFdelbegin \DIFdel{PCB layout and schematic mistakes may cause unrecoverable delays in the project; software to control the flight board may take longer than expected to entirely run; not all design features and sensing capabilities necessary for full operation may be predicted before going forward with designs}\DIFdelend \DIFaddbegin \DIFadd{Features of the simulation and optimization code may be difficult to handle and might not converge immediately for the various problems attempting to be solved. Simulation models might be more complex or have considerations that the original papers didn't originally say much about that cause the simulations to take much longer to write}\DIFaddend .
+  \item \textbf{How much will it cost?} (optional)\par
+    All funding is coming from the Amateur Satellite Corporation (AMSAT) and will be under \$1000.
+  \item \textbf{How long will it take?}\par
+     The timeline for this project is approximately \DIFdelbegin \DIFdel{one year}\DIFdelend \DIFaddbegin \DIFadd{7 months}\DIFaddend .
+  \item \textbf{What are the midterm and final ``exams'' to check for success?}\par
+    By month \DIFdelbegin \DIFdel{3, the propulsion system control hardware should be built and functional}\DIFdelend \DIFaddbegin \DIFadd{2, the pointing simulation code should be completely finished with results documented}\DIFaddend ; By month \DIFdelbegin \DIFdel{6, the propulsion control hardware should be controlling burns and transmitting data via USB; by month six, a solution to the bus power problem should be conceived and designed in; a backup orbit /attitude }\DIFdelend \DIFaddbegin \DIFadd{4, the code for the power optimization simulation should be written and fully finished; the backup orbit }\DIFaddend determination algorithm should be \DIFdelbegin \DIFdel{implemented entirely from the control card by month 10; and flight-ready hardware should be available for manufacture prior to mission readiness (at the end of the project)}\DIFdelend \DIFaddbegin \DIFadd{fully complete by month 5 (final exam); Month 6 should be focused around writing the disseratation}\DIFaddend .
+\end{enumerate}
+\endgroup
