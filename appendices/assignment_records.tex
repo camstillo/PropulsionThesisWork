@@ -143,3 +143,24 @@ If I were to use this for real research, I probably wouldn't attempt to use an A
   The ethics section's self-declaration that none of the work is export-controllable is asserted without review, despite the project involving propulsion, attitude control, and maneuver planning; and the Space-Track terms restrict redistribution of TLE data, not just the propagator, which is not addressed. & I'm not pulling TLE data from any existing missions, nor does any of the proposed work require thruster details that would make it export controllable. \\
   \bottomrule
 \end{longtable}
+
+\subsection{F9: Five outlines for focus statement} 
+
+\textbf{AI Response:}
+\begin{enumerate}
+    \item Small satellites collect so little solar power that adding a thruster pushes them to their limits. The water-based thruster I am working with avoids a large burst of power by slowly storing heat before each firing, but filling that heat store takes hours and pulls power from the rest of the satellite. I will simulate a satellite over several orbits to test two ways of shortening this charging time, aiming the solar panels at the Sun and planning when each part of the satellite receives power, and one way to quickly measure how fast the satellite is spinning after it fires. The results will show how a small satellite can run a thruster without shutting down its other work.
+    \item How can a satellite the size of a shoebox power a thruster without shutting everything else down? I am studying a thruster that heats water using energy stored slowly over at least two hours, and I want to find out how to fill that store as quickly as possible while the satellite keeps working. Using computer simulations, I will test whether turning the satellite to catch more sunlight and scheduling when each device gets power can shorten charging time, and how quickly the satellite can measure its spin after firing. This will give small-satellite builders a realistic picture of what this kind of thruster demands.
+    \item I want to give small-satellite teams a practical plan for running a low-power thruster. The thruster I am working with must store heat for hours before it can fire, which competes with the radio, computer, and other equipment for limited solar power. I will use computer simulations to compare simple approaches against two smarter ones, turning the satellite toward the Sun and planning power use ahead of time, and I will test a fast way to measure how the satellite is spinning after each firing. I will report how much charging time and power these methods save.
+    \item New rules require many small satellites to leave orbit within about five years, so more of them will need thrusters, but they have little power to spare. I am studying a water-based thruster that stores heat slowly before firing, and I want to learn how to charge it quickly without disrupting the satellite's other tasks, such as relaying radio messages for amateur operators. I will simulate a satellite in orbit to test two ways of freeing up power for the thruster and one way to check the satellite's spin after it fires, so it can tell whether firing again is safe. This work will help plan a real amateur-radio satellite mission that carries this thruster.
+    \item I am studying how a small satellite can share its limited solar power with a thruster that must be heated for hours before each firing. Using computer simulations, I will test whether turning the satellite to catch more sunlight and planning when each device receives power can shorten that heating time while keeping the satellite working, and how quickly the satellite can tell how fast it is spinning afterward. This will show builders of small satellites what it really takes to add this kind of thruster safely. 
+\end{enumerate}
+
+
+\textbf{My Response:}
+
+\begin{itemize}
+    \item I like how the first response carried over a lot of what I originally said with a lot more clarity than what I said originally. I copied down the 2nd context sentence and edited it for brevity.
+    \item I removed the part about the attitude estimation, as the other portions of my work are much more important, with attitude estimation more of a safety check and organizational boost than a useful point here.
+    \item I wanted the last sentence to summarize the impact of this work, which my original sentence didn't really include. I thought the AI did a much better job than I did at that, and modified the second response's impact statement for clarity at the end.
+    \item No jargon was flagged during the review.
+\end{itemize}

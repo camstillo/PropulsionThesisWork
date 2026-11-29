@@ -11,10 +11,69 @@
 \section{Focus Statement and Thesis Outlines}
 
 \subsection{Focus Statement}
-\textit{[F9: 2 to 4 sentences.]}
+
+Small satellites are often at the limited by the small size of their solar panels, which makes integrating a propulsion system difficult. The water-based thruster I am working with avoids a large burst of power by slowly storing heat before each firing, though it still requires hours of charge time and competes with mission-critical resources. I will simulate a satellite's power generation over multiple orbits while precisely aiming solar panels and modulating loads to adapt which subsystems get the most power at any time. This will give designers some realistic power bounds and strategies to mitigate the effects of a propulsion system.
 
 \subsection{One-Page Outline}
-\textit{[F9: chapter headings with bullets.]}
 
-\subsection{Long Outline}
-\textit{[F10: per chapter: focus statement, bullets, citeable notes with references.]}
+\textbf{Paper Data}
+\begin{itemize}
+    \item Working Title: Power Management and Control Development of a Cubesat Steam Thruster 
+    \item Author: Cameron Castillo
+    \item Date: 11/28/2026 
+    \item Version: 1.0.0
+\end{itemize}
+
+\textbf{Outline}
+\begin{enumerate}
+    \item Abstract
+    \item Introduction \& Problem Statement
+    \begin{itemize}
+        \item Give overall context for the mission requirements, why power is such a big problem on a cubesat. 
+        \item Why is propulsion important? $\rightarrow$ because LEO is getting clogged with satellites
+        \item Determine what the power requirements are for a cubesat compared with larger satellites
+        \item Give an idea of the types of propulsion systems and why they're important
+        \item What's special about the steam thruster?
+    \end{itemize}
+    \item Relevant Work
+    \begin{itemize}
+        \item Talk about each topic you're about to talk about as separate works
+        \item Power management: contrast the convex formulations with the scheduling methods
+        \item Pointing: Show that the time-domain solution is much easier to solve for compared with the power-optimized solution (nonlinear)
+        \item Attitude estimation: Why is the UKF and PF so seldom used? The EKF is the most widely-used option here.
+    \end{itemize}
+    \item Pointing Optimization
+    \begin{itemize}
+        \item Focus on the model and explaining specifically what this work does to improve
+        \item Simulating over multiple orbits $\rightarrow$ how is that different from the work that was already done over a single orbit by the original source? 
+        \item Show exact model setup with constants defined exactly (probably in an appendix)
+        \item Simulating eccentric orbits: compare how the pointing solution changes when the orbits are higher or highly eccentric.
+        \item How did eclipse affect the power generation?
+        \item Show plots of generated power over time and the orbit specifically.
+    \end{itemize}
+    \item Power Management via Scheduling
+    \begin{itemize}
+        \item Focus on the model again and fully explain each component as they do in the paper (with the addition of the thruster in the load scheduling algorithm)
+        \item Model of amateur radio power usage: what changed compared to the communication system in the original payload model?
+        \item Simulating over different conditions: what happened when the orbit changed given circular initial conditions?
+        \item Write down all constants used in appendix
+        \item Key result: How much did the power management scheme increase power over the orbital period simulated?
+        \item Show plot of power allocated to different subsystems and how much ended up getting to the propulsion system
+    \end{itemize}
+    \item Attitude Estimation
+    \begin{itemize}
+        \item Focus on the attitude model and what's special about the quaternion method here versus other methods
+        \item Decisions behind sensors used for the simulations: why go with ssensors like TAM and gyro? Coarse and fine sun sensors are available as well (may change this in the actual code).
+        \item Show plots of innovations, RSS error, and monte-carlo simulation of convergence time over multiple orbits and tumbling rates.
+        \item Results: is there a way to combine the PF and UKF such that their result converges faster than the UKF itself while using less computation than the PF by itself?
+    \end{itemize}
+    \item Conclusion
+    \begin{itemize}
+        \item Summarize the information found in the three papers
+        \item Discuss how these might be integrated onto a real satellite
+        \item Future work: How can these be improved in future versions?
+    \end{itemize}
+\end{enumerate}
+
+% \subsection{Long Outline}
+% \textit{[F10: per chapter: focus statement, bullets, citeable notes with references.]}

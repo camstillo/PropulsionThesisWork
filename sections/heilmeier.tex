@@ -12,26 +12,21 @@
 \begingroup
 \renewcommand{\labelenumi}{\textbf{Q\arabic{enumi}.}}
 \begin{enumerate}
-  \item \textbf{What are you trying to do? Articulate your objectives using
-    absolutely no jargon.}\par
-    I am attempting to build a control system, test stand, and flight-ready hardware suited to a higher thrust class small-satellite thruster with lower power and higher efficiency than other thruster types.
-  \item \textbf{How is it done today, and what are the limits of current
-    practice?}\par
+  \item \textbf{What are you trying to do? Articulate your objectives using absolutely no jargon.}\par
+    I am attempting to manage power, safety, and maneuvering using limited resources for a small-satellite thruster with lower power, higher efficiency, and more thrust than other system types types.
+  \item \textbf{How is it done today, and what are the limits of current practice?}\par
     Propulsion research generally doesn't take into account the technical details behind implementation\cite{tummalaOverviewCubeSatellitePropulsion2017}; even with the best resistojets, many cubesats would be at the limit of their power generation capabilities \cite{clarkHugePowerDemandItsyBitsy2010}.
-  \item \textbf{What is new in your approach, and why do you think it will be
-    successful?}\par
-     A thermal battery can be around 30\% more energy dense (by calculations from the author) than Li-ion batteries, which makes this system better suited for a cubesat. Companies like SteamJet have proved out the path with similar devices, and initial phases of hardware have been developed.
-  \item \textbf{Who cares? If you are successful, what difference will it
-    make?}\par
-    Cubesats will gain a propulsion system which is extremely well-suited for their size, power budget, safety requirements, and cost, enabling longer effective mission time, station keeping, collision avoidance, and orbit raising capabilities to satellites otherwise without those features.
+  \item \textbf{What is new in your approach, and why do you think it will be successful?}\par
+     Thrusters are often a significant strain on a small satellite. Although this system requires less instantaneous power than other options, a method of managing energy resources could reduce the number of inactive features during charging. Prior works have successfully demonstrated that power scheduling and pointing optimization could substantially increase on-demand power \cite{kristiansenEnergyOptimalAttitude2024}\cite{akarneSelfAdaptiveEnergyAwarePower2026}. Safety considerations can also be accounted for by several well-studied methods for estimating spin rate post firing \cite{xue-yuanjiangSpacecraftAttitudeEstimation2005}.
+  \item \textbf{Who cares? If you are successful, what difference will it make?}\par
+    Cubesats will gain a propulsion system which is extremely well-suited for their size, power budget, safety requirements, and cost; this enables longer effective mission time, station keeping, collision avoidance, and orbit raising capabilities to satellites otherwise without those features.
   \item \textbf{What are the risks?}\par
-    PCB layout and schematic mistakes may cause unrecoverable delays in the project; software to control the flight board may take longer than expected to entirely run; not all design features and sensing capabilities necessary for full operation may be predicted before going forward with designs.
+    Features of the simulation and optimization code may be difficult to handle and might not converge immediately for the various problems attempting to be solved. Simulation models might be more complex or have considerations that the original papers didn't originally say much about that cause the simulations to take much longer to write.
   \item \textbf{How much will it cost?} (optional)\par
     All funding is coming from the Amateur Satellite Corporation (AMSAT) and will be under \$1000.
   \item \textbf{How long will it take?}\par
-     The timeline for this project is approximately one year.
-  \item \textbf{What are the midterm and final ``exams'' to check for
-    success?}\par
-    By month 3, the propulsion system control hardware should be built and functional; By month 6, the propulsion control hardware should be controlling burns and transmitting data via USB; by month six, a solution to the bus power problem should be conceived and designed in; a backup orbit/attitude determination algorithm should be implemented entirely from the control card by month 10; and flight-ready hardware should be available for manufacture prior to mission readiness (at the end of the project).
+     The timeline for this project is approximately 7 months.
+  \item \textbf{What are the midterm and final ``exams'' to check for success?}\par
+    By month 2, the pointing simulation code should be completely finished with results documented; By month 4, the code for the power optimization simulation should be written and fully finished; the backup orbit determination algorithm should be fully complete by month 5 (final exam); Month 6 should be focused around writing the disseratation.
 \end{enumerate}
 \endgroup
